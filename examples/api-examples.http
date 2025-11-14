@@ -1,0 +1,203 @@
+### Business Analytics API Examples
+### Use with REST Client extension in VS Code or similar tools
+### Base URL: http://localhost:3000
+
+### Health Check
+GET http://localhost:3000/health
+
+### Database Health Check
+GET http://localhost:3000/db-health
+
+### ============================================
+### SALES ENDPOINTS
+### ============================================
+
+### Get Net Sales
+POST http://localhost:3000/api/sales/net-sales
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1", "branch-2"],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    },
+    {
+      "start_date": "2024-02-01T00:00:00Z",
+      "end_date": "2024-02-29T23:59:59Z"
+    }
+  ]
+}
+
+### Get Average Ticket Size
+POST http://localhost:3000/api/sales/avg-ticket-size
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1"],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+
+### Get Total Sales
+POST http://localhost:3000/api/sales/total-sales
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1", "branch-2", "branch-3"],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+
+### Get Top Branches
+POST http://localhost:3000/api/sales/top-branches
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1", "branch-2", "branch-3"],
+  "search_period": {
+    "start_date": "2024-01-01T00:00:00Z",
+    "end_date": "2024-01-31T23:59:59Z"
+  }
+}
+
+### ============================================
+### ORDERS ENDPOINTS
+### ============================================
+
+### Get Total Orders
+POST http://localhost:3000/api/orders/total-orders
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1"],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+
+### Get Total Customers
+POST http://localhost:3000/api/orders/total-customers
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1", "branch-2"],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+
+### Get Most Selling Items
+POST http://localhost:3000/api/orders/most-selling-items
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1"],
+  "search_period": {
+    "start_date": "2024-01-01T00:00:00Z",
+    "end_date": "2024-01-31T23:59:59Z"
+  }
+}
+
+### Get Most Selling Items (with custom limit)
+POST http://localhost:3000/api/orders/most-selling-items?limit=10
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1"],
+  "search_period": {
+    "start_date": "2024-01-01T00:00:00Z",
+    "end_date": "2024-01-31T23:59:59Z"
+  }
+}
+
+### ============================================
+### REVIEWS ENDPOINTS
+### ============================================
+
+### Get Feedback Metrics
+POST http://localhost:3000/api/reviews/feedback
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1"],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+
+### ============================================
+### ERROR SCENARIOS
+### ============================================
+
+### Invalid Request - Missing store_id
+POST http://localhost:3000/api/sales/net-sales
+Content-Type: application/json
+
+{
+  "branch_ids": ["branch-1"],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+
+### Invalid Request - Empty branch_ids
+POST http://localhost:3000/api/orders/total-orders
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": [],
+  "search_periods": [
+    {
+      "start_date": "2024-01-01T00:00:00Z",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+
+### Invalid Request - Invalid date format
+POST http://localhost:3000/api/reviews/feedback
+Content-Type: application/json
+
+{
+  "store_id": "store-123",
+  "branch_ids": ["branch-1"],
+  "search_periods": [
+    {
+      "start_date": "invalid-date",
+      "end_date": "2024-01-31T23:59:59Z"
+    }
+  ]
+}
+

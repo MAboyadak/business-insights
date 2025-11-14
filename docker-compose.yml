@@ -1,0 +1,61 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: business-insights-db
+    environment:
+      # IMPORTANT: Replace default passwords in production with secure credentials
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password}
+      MYSQL_DATABASE: ${DB_MYSQL_DATABASE:-business_insights}
+      MYSQL_USER: ${DB_MYSQL_USER:-insights_user}
+      MYSQL_PASSWORD: ${DB_MYSQL_PASSWORD:-insights_password}
+    ports:
+      - "${DB_MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root_password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - insights-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: business-insights-api
+    env_file:
+      - .env
+    environment:
+      - PORT=${PORT:-3000}
+      - NODE_ENV=${NODE_ENV:-production}
+      - DB_MYSQL_HOST=mysql
+      - DB_MYSQL_PORT=3306
+      - DB_MYSQL_USER=${DB_MYSQL_USER:-insights_user}
+      - DB_MYSQL_PASSWORD=${DB_MYSQL_PASSWORD:-insights_password}
+      - DB_MYSQL_DATABASE=${DB_MYSQL_DATABASE:-business_insights}
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - insights-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${PORT:-3000}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  insights-network:
+    driver: bridge

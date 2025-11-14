@@ -1,0 +1,230 @@
+{
+  "info": {
+    "name": "Business Insights API",
+    "description": "Complete API collection for Business Insights microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "business-insights-api"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Database Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/db-health",
+              "host": ["{{base_url}}"],
+              "path": ["db-health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "Get Net Sales",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\", \"branch-2\"],\n  \"search_periods\": [\n    {\n      \"start_date\": \"2024-01-01T00:00:00Z\",\n      \"end_date\": \"2024-01-31T23:59:59Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sales/net-sales",
+              "host": ["{{base_url}}"],
+              "path": ["api", "sales", "net-sales"]
+            }
+          }
+        },
+        {
+          "name": "Get Average Ticket Size",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\"],\n  \"search_periods\": [\n    {\n      \"start_date\": \"2024-01-01T00:00:00Z\",\n      \"end_date\": \"2024-01-31T23:59:59Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sales/avg-ticket-size",
+              "host": ["{{base_url}}"],
+              "path": ["api", "sales", "avg-ticket-size"]
+            }
+          }
+        },
+        {
+          "name": "Get Total Sales",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\"],\n  \"search_periods\": [\n    {\n      \"start_date\": \"2024-01-01T00:00:00Z\",\n      \"end_date\": \"2024-01-31T23:59:59Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sales/total-sales",
+              "host": ["{{base_url}}"],
+              "path": ["api", "sales", "total-sales"]
+            }
+          }
+        },
+        {
+          "name": "Get Top Branches",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\", \"branch-2\"],\n  \"search_period\": {\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-01-31T23:59:59Z\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sales/top-branches",
+              "host": ["{{base_url}}"],
+              "path": ["api", "sales", "top-branches"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get Total Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\"],\n  \"search_periods\": [\n    {\n      \"start_date\": \"2024-01-01T00:00:00Z\",\n      \"end_date\": \"2024-01-31T23:59:59Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/total-orders",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "total-orders"]
+            }
+          }
+        },
+        {
+          "name": "Get Total Customers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\"],\n  \"search_periods\": [\n    {\n      \"start_date\": \"2024-01-01T00:00:00Z\",\n      \"end_date\": \"2024-01-31T23:59:59Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/total-customers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "total-customers"]
+            }
+          }
+        },
+        {
+          "name": "Get Most Selling Items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\"],\n  \"search_period\": {\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-01-31T23:59:59Z\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/most-selling-items",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "most-selling-items"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Get Feedback Metrics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": \"store-123\",\n  \"branch_ids\": [\"branch-1\"],\n  \"search_periods\": [\n    {\n      \"start_date\": \"2024-01-01T00:00:00Z\",\n      \"end_date\": \"2024-01-31T23:59:59Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reviews/feedback",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", "feedback"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
+
